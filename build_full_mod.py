@@ -68,9 +68,9 @@ def main():
     base_dir = os.path.dirname(os.path.abspath(__file__))
     extracted_dir = os.path.join(base_dir, 'extracted')
     output_vpk = os.path.join(base_dir, 'pak01_dir.vpk')
-    output_zip = os.path.join(base_dir, 'Sekiro_Melee_Mod.zip')
+    output_zip = os.path.join(base_dir, 'Sekiro_Perilous_Attack_True.zip')
 
-    print(f"Empaquetando Sekiro Heavy Melee Mod...")
+    print(f"Empaquetando Sekiro Perilous Attack True Mod...")
     # 1. Recopilar archivos
     files_to_pack = {}
     for root, dirs, files in os.walk(extracted_dir):
@@ -88,11 +88,13 @@ def main():
     # 3. Generar zip para distribucion
     with zipfile.ZipFile(output_zip, 'w', zipfile.ZIP_DEFLATED) as z:
         z.write(output_vpk, 'pak01_dir.vpk')
-        readme_content = """Sekiro Heavy Melee Mod for Deadlock
-====================================
-Features:
-- Single Sekiro Perilous Attack ("危") Kanji visual particle hovering above player's head
-- No visual particle clutter / 0 extra noisy particles
+        readme_content = """Sekiro Perilous Attack True ("危") Mod for Deadlock
+===========================================================
+Features (True Version - Fiel a Sekiro):
+- Warning ONLY appears above your head when an enemy charges heavy melee nearby (128 units proximity)
+- Silent when you attack (self-immunity)
+- Calibrated height (+75.0) resting right above the hero's head
+- Half size (radius 21.0) for authentic, clean, non-obtrusive telegraph
 - Authentic Sekiro Perilous Attack sound with boosted volume (+8 dB in-engine gain)
 - Full sound duration fix (no cut-off)
 

@@ -1,27 +1,39 @@
-# 🩸 Sekiro Heavy Melee Mod for Deadlock
+# Sekiro Perilous Attack ("危") - Versión True (Fiel a Sekiro)
 
-Mod para **Deadlock** que transforma el golpe cuerpo a cuerpo cargado (Heavy Melee / `Q`) en el icónico **Ataque Peligroso de Sekiro: Shadows Die Twice**:
-- 🈲 **Kanji de Peligro ("危")**: Aparece nítido y flotando sobre la cabeza del héroe al cargar el golpe cuerpo a cuerpo completo.
-- 🔊 **Audio Oficial de Sekiro**: Sonido de aviso con ganancia amplificada (+8 dB) y duración completa calibrada para que no se corte prematuramente.
-- 🧹 **Sin Ruido Visual**: Todas las partículas distractoras por defecto fueron removidas, dejando únicamente el Kanji limpio y centrado.
+Mod de aviso de peligro defensivo inspirado en **Sekiro: Shadows Die Twice** para **Deadlock**.
 
 ---
 
-## 📦 Contenido de la Carpeta
+## ⚔️ ¿Cómo Funciona la Versión "True"?
 
-- **`pak01_dir.vpk`**: El mod compilado y listo para usar en Deadlock.
-- **`Sekiro_Melee_Mod.zip`**: Archivo para distribuir o cargar en **Deadlock Mod Manager**.
-- **`build_mod.bat`**: Script para reconstruir el mod con 1 doble clic.
-- **`build_full_mod.py`**: Empaquetador VPK autónomo en Python.
-- **`extracted/`**:
-  - `materials/particle/sekiro_kanji.vtex_c` (Textura DXT5 del Kanji "危").
-  - `particles/abilities/melee/melee_heavy_activate_charge.vpcf_c` (Sistema de partículas principal).
-  - `particles/abilities/melee/melee_heavy_activate_charge_burst.vpcf_c` (Emisor del Kanji).
-  - `sounds/player/melee/shared/charged_melee_full.vsnd_c` (Sonido oficial de Sekiro en formato Source 2 audio).
+La **Versión True** replica la función de alerta defensiva de Sekiro:
+
+1. **Aviso Exclusivo de Peligro Defensivo**:
+   * El kanji carmesí `"危"` aparece sobre el héroe cuando un enemigo cercano está cargando un *Heavy Melee*.
+   * Funciona como advertencia táctica para que puedas preparar tu desvío con Parry (`F`) o esquivar a tiempo.
+2. **Radio de Detección Calibrado a 13 Metros (512 Unidades)**:
+   * Controlado mediante `C_OP_DistanceToTransform` vinculado al atacante (`CP0`).
+   * Si un enemigo carga melee a más de 13 metros (512 unidades), tanto la opacidad (Alpha) como el radio del kanji se escalan a `0.0`, asegurando que no recibas falsas alarmas de combates lejanos.
+3. **Inmunidad Propia (< 95 Unidades)**:
+   * Cuando **tú** cargas un heavy melee, la distancia relativa a tu entidad es de 75 unidades en Z. El filtro `C_OP_DistanceCull` con `m_bCullInside: true` (< 95 unidades) destruye el kanji al instante.
+   * **No verás el kanji sobre ti cuando seas tú quien da el golpe.**
+4. **Altura y Tamaño Calibrados**:
+   * Altura fijada en **+75.0 unidades** en Z (repose perfecto sobre la cabeza sin flotar en el aire).
+   * Radio reducido a la mitad (**19.0 unidades**) para un telegraph estético, limpio y auténtico a Sekiro.
+   * Orientación *Billboard Camera-Facing* permanente.
+5. **Audio de Ataque Peligroso Remasterizado**:
+   * Incluye el sonido original de peligro de Sekiro a 48,000 Hz estéreo.
 
 ---
 
 ## 🚀 Instalación
 
-1. **Deadlock Mod Manager**: Arrastra `Sekiro_Melee_Mod.zip` dentro del Mod Manager.
-2. **Manual**: Copia `pak01_dir.vpk` a tu carpeta de addons de Deadlock (`game/citadel/addons/`).
+Tienes los archivos listos en esta carpeta:
+* 📦 Archivo VPK: [`pak01_dir.vpk`](pak01_dir.vpk)
+* 🗜️ Archivo ZIP para Deadlock Mod Manager: [`Sekiro_Perilous_Attack_True.zip`](Sekiro_Perilous_Attack_True.zip)
+
+### Método 1: Deadlock Mod Manager (Recomendado)
+Arrastra el archivo [`Sekiro_Perilous_Attack_True.zip`](Sekiro_Perilous_Attack_True.zip) dentro de Deadlock Mod Manager.
+
+### Método 2: Instalación Manual
+Copia [`pak01_dir.vpk`](pak01_dir.vpk) y pégalo dentro de tu carpeta de addons de Deadlock (`game/citadel/addons/`).
