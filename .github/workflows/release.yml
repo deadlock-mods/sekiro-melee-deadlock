@@ -1,0 +1,38 @@
+# Creates a GitHub release for every v* tag that does not have one yet, attaching the mod zip
+# as it was at that tag. Runs on every push, so pushing a new tag is enough to publish it.
+name: Release
+
+on:
+  push:
+    branches: [master]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Publish missing releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for tag in $(git tag -l 'v*' | sort -V); do
+            if gh release view "$tag" > /dev/null 2>&1; then
+              continue
+            fi
+            asset="Sekiro_Perilous_Attack_True-$tag.zip"
+            git show "$tag:Sekiro_Perilous_Attack_True.zip" > "$asset"
+            if [ -f "release-notes/$tag.md" ]; then
+              cp "release-notes/$tag.md" notes.md
+            else
+              git tag -l --format='%(contents)' "$tag" > notes.md
+            fi
+            gh release create "$tag" "$asset" --verify-tag --title "Sekiro Perilous Attack $tag" --notes-file notes.md
+          done
