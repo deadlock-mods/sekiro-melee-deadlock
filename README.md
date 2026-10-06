@@ -19,13 +19,9 @@ La **Versión True** replica la función de alerta defensiva de Sekiro:
    * **No verás el kanji sobre ti cuando seas tú quien da el golpe.**
 4. **Altura y Tamaño Calibrados**:
    * Altura fijada en **+75.0 unidades** en Z (repose perfecto sobre la cabeza sin flotar en el aire).
-   * Radio reducido a la mitad (**21.0 unidades**) para un telegraph estético, limpio y auténtico a Sekiro.
+   * Radio reducido a la mitad (**19.0 unidades**) para un telegraph estético, limpio y auténtico a Sekiro.
    * Orientación *Billboard Camera-Facing* permanente.
-5. **Animación del Kanji Fiel a Sekiro (v2.0)**:
-   * Flipbook de 25 fotogramas generado desde una captura HD en pantalla verde del kanji `"危"` de Sekiro (`source/sekiro_kanji_greenscreen.mp4`, 1080p 60 fps) con `make_kanji_atlas.py`.
-   * Misma secuencia que el juego: el kanji crece de ~65% a su tamaño completo, mantiene las vetas blancas fluyendo por los trazos y se desvanece; dura 0,92 s como el original.
-   * Brillo rojo regenerado a partir de la forma de los trazos (el halo del video estaba mezclado con el verde).
-6. **Audio de Ataque Peligroso Remasterizado**:
+5. **Audio de Ataque Peligroso Remasterizado**:
    * Incluye el sonido original de peligro de Sekiro a 48,000 Hz estéreo.
 
 ---
@@ -46,12 +42,13 @@ Copia [`pak01_dir.vpk`](pak01_dir.vpk) y pégalo dentro de tu carpeta de addons 
 
 ## 🛠️ Regenerar el Mod
 
-1. `python make_kanji_atlas.py` → genera `build/kanji_atlas.rgba` desde el video.
-2. Compilar la textura con `vpcf_tool` (repo [Deadlock-mods](https://github.com/jwd3t/Deadlock-mods), `tools/vpcf_tool`):
-   `dotnet run --project tools/vpcf_tool -- vtex <sekiro_kanji.vtex_c> build/kanji_atlas.rgba 1024 <sekiro_kanji.vtex_c>` (reutiliza la cabecera y la secuencia SHEET 5x5 existentes).
+1. `python make_kanji_atlas.py` → genera `build/kanji_atlas.rgba` a partir de los 27 fotogramas del GIF en `source/tenor_frames/`.
+2. Compilar la textura animada con `vpcf_tool` (repo [Deadlock-mods](https://github.com/jwd3t/Deadlock-mods), `tools/vpcf_tool`):
+   `dotnet run --project tools/vpcf_tool -- sheet-vtex <sekiro_kanji.vtex_c> build/kanji_atlas.rgba 2048 7 7 288 16 49 <sekiro_kanji.vtex_c>`
 3. `python build_full_mod.py` → genera `pak01_dir.vpk` y el `.zip`.
 
 ## 📜 Versiones
 
-* **v2.0**: animación del kanji desde la captura HD en pantalla verde, duración 0,92 s.
-* **v1.0**: animación desde un GIF de Tenor, duración 0,95 s.
+* **v1.1**: la animación de la v1.0 con el doble de fotogramas (49, con fotogramas intermedios por flujo óptico) y celdas de 288 px en vez de 200 (textura de 2048).
+* **v2.0**: animación desde una captura HD en pantalla verde. Descartada: se veía peor en el juego que la v1.0.
+* **v1.0**: animación de 25 fotogramas desde el GIF de Tenor.
